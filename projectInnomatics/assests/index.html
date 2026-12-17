@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Splitz - Smart PG Expense Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">Split<span>z.</span></div>
+        <p class="side-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#rent" class="nav-link">⌂ PG Rent</a>
+            <a href="#bills" class="nav-link">▤ Shared Bills</a>
+            <a href="#expenses" class="nav-link">↗ Expenses</a>
+            <a href="#roommates" class="nav-link">♙ Roommates</a>
+            <a href="#reports" class="nav-link">▥ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar" id="profileAvatar">S</div>
+                <div>
+                    <strong id="sidebarName">Shiva</strong>
+                    <small>PG Member</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Smart PG Manager</h2>
+                <p>Manage your shared living expenses easily.</p>
+            </div>
+            <button class="primary-btn" id="quickExpenseBtn">+ Add Expense</button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Here's your PG expense overview.</p>
+                </div>
+                <span class="date-label" id="todayDate"></span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Expenses</span>
+                    <h2 id="totalExpenses">₹0</h2>
+                    <small>All recorded expenses</small>
+                </div>
+                <div class="stat-card">
+                    <span>My Share</span>
+                    <h2 id="myShare">₹0</h2>
+                    <small>Your portion of expenses</small>
+                </div>
+                <div class="stat-card">
+                    <span>Pending Payments</span>
+                    <h2 id="pendingPayments">₹0</h2>
+                    <small>Amount you still owe</small>
+                </div>
+                <div class="stat-card">
+                    <span>Rent Status</span>
+                    <h2 id="rentStatus">Not Set</h2>
+                    <small id="rentStatusText">Add your monthly rent</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Recent Expenses</h3>
+                        <a href="#expenses">View all</a>
+                    </div>
+                    <div id="recentExpenses" class="empty-state">No expenses added yet.</div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Payment Overview</h3>
+                    </div>
+                    <div id="paymentOverview" class="empty-state">No payment details available.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PG RENT -->
+        <section id="rent" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>PG Rent Tracker</h1>
+                    <p>Track monthly rent and payment deadlines.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Monthly Rent Details</h3>
+                <form id="rentForm">
+                    <div class="form-grid">
+                        <div>
+                            <label>Monthly Rent (₹)</label>
+                            <input type="number" id="rentAmount" min="1" placeholder="e.g. 6000" required>
+                        </div>
+                        <div>
+                            <label>Rent Due Date</label>
+                            <input type="date" id="rentDueDate" required>
+                        </div>
+                        <div>
+                            <label>Payment Status</label>
+                            <select id="rentPaidStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="primary-btn" type="submit">Save Rent Details</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Current Month Rent</h3>
+                <div id="rentDetails" class="empty-state">No rent details added.</div>
+            </div>
+        </section>
+
+        <!-- SHARED BILLS -->
+        <section id="bills" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Shared Bills</h1>
+                    <p>Manage electricity, Wi-Fi, water and other bills.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Add a Shared Bill</h3>
+                <form id="billForm">
+                    <div class="form-grid">
+                        <div>
+                            <label>Bill Name</label>
+                            <input type="text" id="billName" placeholder="Electricity / Wi-Fi" required>
+                        </div>
+                        <div>
+                            <label>Bill Amount (₹)</label>
+                            <input type="number" id="billAmount" min="1" placeholder="e.g. 1200" required>
+                        </div>
+                        <div>
+                            <label>Due Date</label>
+                            <input type="date" id="billDueDate" required>
+                        </div>
+                        <div>
+                            <label>Paid By</label>
+                            <select id="billPayer" required></select>
+                        </div>
+                    </div>
+                    <button class="primary-btn" type="submit">Add Shared Bill</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Bill History</h3>
+                <div id="billList" class="empty-state">No shared bills added.</div>
+            </div>
+        </section>
+
+        <!-- EXPENSES -->
+        <section id="expenses" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Expenses</h1>
+                    <p>Add and split expenses with your roommates.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Add New Expense</h3>
+                <form id="expenseForm">
+                    <div class="form-grid">
+                        <div>
+                            <label>Expense Name</label>
+                            <input type="text" id="expenseName" placeholder="e.g. Groceries" required>
+                        </div>
+                        <div>
+                            <label>Amount (₹)</label>
+                            <input type="number" id="expenseAmount" min="1" step="0.01" placeholder="e.g. 500" required>
+                        </div>
+                        <div>
+                            <label>Category</label>
+                            <select id="expenseCategory">
+                                <option>Food</option>
+                                <option>Groceries</option>
+                                <option>Electricity</option>
+                                <option>Wi-Fi</option>
+                                <option>Travel</option>
+                                <option>Household</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Paid By</label>
+                            <select id="expensePayer" required></select>
+                        </div>
+                    </div>
+
+                    <div class="split-heading">
+                        <h3>Split Between</h3>
+                        <button type="button" class="text-btn" id="selectAllBtn">Select all</button>
+                    </div>
+
+                    <div id="splitParticipants" class="participant-list"></div>
+
+                    <div class="form-grid split-options">
+                        <div>
+                            <label>Split Type</label>
+                            <select id="splitType">
+                                <option value="equal">Equal Split</option>
+                                <option value="custom">Custom Split</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="customSplitFields"></div>
+
+                    <button class="primary-btn" type="submit">Save Expense</button>
+                    <p id="expenseMessage" class="message"></p>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Expense History</h3>
+                <div id="expenseList" class="empty-state">No expenses added.</div>
+            </div>
+        </section>
+
+        <!-- ROOMMATES -->
+        <section id="roommates" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Roommates</h1>
+                    <p>Manage the people sharing your PG expenses.</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Add Roommate</h3>
+                <form id="roommateForm" class="inline-form">
+                    <input type="text" id="roommateName" placeholder="Enter roommate name" required>
+                    <button class="primary-btn" type="submit">Add Roommate</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Roommate List</h3>
+                <div id="roommateList" class="roommate-grid"></div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Monthly Reports</h1>
+                    <p>Understand where your shared money goes.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Category-wise Spending</h3>
+                <div id="categoryReport"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Monthly Spending</h3>
+                <div id="monthlyReport"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Splitz © 2026 · Smart PG Expense Manager</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
